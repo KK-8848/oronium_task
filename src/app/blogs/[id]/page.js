@@ -3,6 +3,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { ArrowLeft, Calendar, Clock, User } from "lucide-react"
+import Navbar from "@/components/ui/navbar"
 
 async function getPost(id) {
   const res = await fetch(`https://689481cebe3700414e137640.mockapi.io/api/posts/${id}`);
@@ -19,38 +20,7 @@ export default async function BlogPostPage({ params }) {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-[#FAFAFA]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center h-16">
-            <div className="flex items-center">
-              <div className="flex items-center space-x-2">
-                <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
-                  <span className="text-white text-sm font-bold">B</span>
-                </div>
-                <span className="text-3xl font-bold text-gray-900">Beyond UI</span>
-              </div>
-            </div>
-            <div className="flex-1 flex justify-end space-x-8">
-              <nav className="hidden md:flex space-x-8 items-center">
-                <Link href="/" className="hover:text-gray-600">Homepage</Link>
-                <Link href="#" className="hover:text-gray-600">About us</Link>
-                <Link href="#" className="hover:text-gray-600">Features</Link>
-                <Link href="#" className="hover:text-gray-600 font-medium">Blog</Link>
-                <Link href="#" className="hover:text-gray-600">Contact us</Link>
-              </nav>
-              <div className="flex space-x-2">
-                <Button className="bg-white text-gray-900 hover:bg-gray-100 rounded-lg px-4 border border-gray-300">
-                  Demo
-                </Button>
-                <Button className="bg-black text-white hover:bg-gray-800 rounded-lg px-5">
-                  Get Started
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
+      <Navbar />
 
       {/* Main Content */}
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">

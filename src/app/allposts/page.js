@@ -5,6 +5,8 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Search, ArrowLeft } from "lucide-react"
+import Navbar from "@/components/ui/navbar"
+import { PostsGrid } from "@/components/posts"
 
 export default function AllPostsPage() {
   const [posts, setPosts] = useState([])
@@ -49,38 +51,7 @@ export default function AllPostsPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-[#FAFAFA]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center h-16">
-            <div className="flex items-center">
-              <div className="flex items-center space-x-2">
-                <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
-                  <span className="text-white text-sm font-bold">B</span>
-                </div>
-                <span className="text-3xl font-bold text-gray-900">Beyond UI</span>
-              </div>
-            </div>
-            <div className="flex-1 flex justify-end space-x-8">
-              <nav className="hidden md:flex space-x-8 items-center">
-                <Link href="/" className="hover:text-gray-600">Homepage</Link>
-                <Link href="#" className="hover:text-gray-600">About us</Link>
-                <Link href="#" className="hover:text-gray-600">Features</Link>
-                <Link href="#" className="hover:text-gray-600 font-medium">Blog</Link>
-                <Link href="#" className="hover:text-gray-600">Contact us</Link>
-              </nav>
-              <div className="flex space-x-2">
-                <Button className="bg-white text-gray-900 hover:bg-gray-100 rounded-lg px-4 border border-gray-300">
-                  Demo
-                </Button>
-                <Button className="bg-black text-white hover:bg-gray-800 rounded-lg px-5">
-                  Get Started
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
+      <Navbar />
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -144,50 +115,11 @@ export default function AllPostsPage() {
 
         {/* Posts Grid */}
         {!loading && filteredPosts.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredPosts.map((post, index) => (
-              <Link key={post.id} href={`/blogs/${post.id}`}>
-                <article className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer group">
-                  <div className="overflow-hidden">
-                    <Image
-                      src={`/image-${(index % 9) + 1}.jpg`}
-                      alt={post.title}
-                      width={400}
-                      height={250}
-                      className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
-                    />
-                  </div>
-                  <div className="p-6">
-                    {/* Category Badge */}
-                    {post.category && (
-                      <Badge className="bg-gray-800 text-white mb-3">
-                        {post.category}
-                      </Badge>
-                    )}
-                    
-                    {/* Title */}
-                    <h3 className="text-xl font-bold text-gray-900 mb-3 leading-tight group-hover:text-blue-600 transition-colors duration-200">
-                      {post.title}
-                    </h3>
-                    
-                    {/* Excerpt */}
-                    <p className="text-gray-600 text-sm mb-4 leading-relaxed">
-                      {post.description || post.content?.substring(0, 120) + "..." || "Read more to discover the full content of this article."}
-                    </p>
-                    
-                    {/* Meta Information */}
-                    <div className="flex items-center justify-between text-sm text-gray-500">
-                      <div className="flex items-center space-x-3">
-                        <div className="w-6 h-6 bg-gray-300 rounded-full group-hover:bg-blue-100 transition-colors duration-200"></div>
-                        <span className="font-medium">{post.author || "Anonymous"}</span>
-                      </div>
-                      <span>{post.readTime || "5 min read"}</span>
-                    </div>
-                  </div>
-                </article>
-              </Link>
-            ))}
-          </div>
+          <PostsGrid 
+            posts={filteredPosts}
+            startIndex={0}
+            className="gap-8"
+          />
         )}
 
         {/* Load More Button (if needed for pagination) */}
